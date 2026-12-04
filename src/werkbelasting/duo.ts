@@ -53,16 +53,13 @@ export function duoCode(brin: string | null): string | null {
   return brin.length === 4 ? `${brin}00` : brin
 }
 
-/** Wat er bij een leerlingaantal over DUO te melden is. */
-export type DuoStatus = { soort: 'duo' } | { soort: 'verschil'; aantal: number } | null
-
-export function duoStatus(
-  gegevens: Pick<SchoolJaargegevens, 'leerlingaantal' | 'van_duo'> | undefined,
+/** De telling van DUO als die afwijkt van het aantal in de app, anders null. */
+export function duoAfwijking(
+  gegevens: Pick<SchoolJaargegevens, 'leerlingaantal'> | undefined,
   telling: DuoTelling | undefined,
-): DuoStatus {
-  if (gegevens?.van_duo) return { soort: 'duo' }
+): (DuoTelling & { aantal: number }) | null {
   if (!gegevens || !telling || telling.aantal === null) return null
-  return gegevens.leerlingaantal === telling.aantal ? null : { soort: 'verschil', aantal: telling.aantal }
+  return gegevens.leerlingaantal === telling.aantal ? null : { ...telling, aantal: telling.aantal }
 }
 
 /**

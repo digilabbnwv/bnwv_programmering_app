@@ -25,8 +25,8 @@ import {
   type Werkjaar,
 } from '../werkbelasting/api'
 import { formatUren, staffelUren } from '../werkbelasting/berekening'
-import { duoCode, duoStatus, leesTellingen, peiljaarBij, type DuoTelling } from '../werkbelasting/duo'
-import { DuoLabel, FormulierDialoog, ongeldig, Overgenomen, VerwijderDialoog } from '../werkbelasting/onderdelen'
+import { duoAfwijking, duoCode, leesTellingen, peiljaarBij, type DuoTelling } from '../werkbelasting/duo'
+import { FormulierDialoog, Leerlingaantal, ongeldig, VerwijderDialoog } from '../werkbelasting/onderdelen'
 import { formatDatum, formatPeriode, getalAlsTekst, leesGetal, loopt, opNaam, vandaag } from '../werkbelasting/opmaak'
 import { SchoolFormulier } from '../werkbelasting/SchoolFormulier'
 import { alles, useGegevens } from '../werkbelasting/useGegevens'
@@ -197,14 +197,11 @@ export function SchoolDetailPage() {
             {
               kop: 'Leerlingen',
               inhoud: (g) => (
-                <>
-                  {g.leerlingaantal}
-                  {g.overgenomen && <Overgenomen jaar={g.jaar - 1} />}
-                  <DuoLabel
-                    status={duoStatus(g, tellingen.find((t) => t.peiljaar === peiljaarBij(g.jaar)))}
-                    peiljaar={peiljaarBij(g.jaar)}
-                  />
-                </>
+                <Leerlingaantal
+                  aantal={g.leerlingaantal}
+                  overgenomenVan={g.overgenomen ? g.jaar - 1 : undefined}
+                  afwijking={duoAfwijking(g, tellingen.find((t) => t.peiljaar === peiljaarBij(g.jaar)))}
+                />
               ),
               getal: true,
             },

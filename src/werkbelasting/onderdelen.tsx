@@ -3,7 +3,8 @@ import { Button } from '../components/Button'
 import { Dialoog } from '../components/Dialoog'
 import { Melding } from '../components/Melding'
 import type { Resultaat } from './api'
-import type { DuoStatus } from './duo'
+import { InfoPopover, LetOpIcoon } from '../components/InfoPopover'
+import { formatMoment, type DuoTelling } from './duo'
 
 /**
  * Dialoog met een formulier. onOpslaan controleert de invoer (geeft dan een
@@ -94,30 +95,65 @@ export function ongeldig(melding: string): Resultaat<never> {
   return { ok: false, melding }
 }
 
-const LABEL = 'ml-2 inline-block rounded-pill bg-neutral-100 px-2 py-0.5 text-ui-xs font-semibold text-neutral-700'
-
 /** Label bij een leerlingaantal dat van het vorige jaar is overgenomen en nog niet is bijgewerkt. */
 export function Overgenomen({ jaar }: { jaar: number }) {
   return (
-    <span className={LABEL}>
+    <span className="inline-block rounded-pill bg-neutral-100 px-2 py-0.5 text-ui-xs font-semibold text-neutral-700">
       overgenomen<span className="sr-only"> van {jaar}, nog niet bijgewerkt</span>
     </span>
   )
 }
 
-/** Label of hint bij een leerlingaantal: van DUO, of een afwijkende telling van DUO. */
-export function DuoLabel({ status, peiljaar }: { status: DuoStatus; peiljaar: number }) {
-  if (!status) return null
-  if (status.soort === 'duo') {
-    return (
-      <span className={LABEL} title={`Telling van DUO op 1 oktober ${peiljaar}`}>
-        DUO<span className="sr-only">, telling 1 oktober {peiljaar}</span>
-      </span>
-    )
-  }
+/**
+ * Leerlingaantal in een tabelcel. Het getal blijft rechts uitgelijnd; een label
+ * "overgenomen" en het uitroepteken bij een afwijking van DUO staan ervóór.
+ */
+export function Leerlingaantal({
+  aantal,
+  overgenomenVan,
+  afwijking,
+}: {
+  aantal: number
+  /** Het jaar waarvan het aantal is overgenomen, als het nog niet is bijgewerkt. */
+  overgenomenVan?: number
+  afwijking: (DuoTelling & { aantal: number }) | null
+}) {
   return (
-    <span className="ml-2 text-ui-xs text-neutral-700" title={`Telling van DUO op 1 oktober ${peiljaar}`}>
-      DUO: {status.aantal}
+    <span className="inline-flex items-center justify-end gap-2">
+      {afwijking && <DuoAfwijking aantal={aantal} telling={afwijking} />}
+      {overgenomenVan !== undefined && <Overgenomen jaar={overgenomenVan} />}
+      <span>{aantal}</span>
     </span>
+  )
+}
+
+/**
+ * Uitroepteken vóór een leerlingaantal dat afwijkt van de telling van DUO, met
+ * de telling en de achtergrond in een popover. Het getal zelf blijft dat van de app.
+ */
+export function DuoAfwijking({ aantal, telling }: { aantal: number; telling: DuoTelling & { aantal: number } }) {
+  const verschil = telling.aantal - aantal
+  return (
+    <InfoPopover label={`Wijkt af van DUO: ${telling.aantal} leerlingen`} icoon={<LetOpIcoon />}>
+      <p className="mb-2 font-semibold">Wijkt af van DUO</p>
+      <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1">
+        <dt>DUO, telling 1 oktober {telling.peiljaar}</dt>
+        <dd className="text-right tabular-nums">{telling.aantal}</dd>
+        <dt>In de app</dt>
+        <dd className="text-right tabular-nums">{aantal}</dd>
+        <dt>Verschil</dt>
+        <dd className="text-right tabular-nums">
+          {verschil > 0 ? '+' : ''}
+          {verschil}
+        </dd>
+      </dl>
+      <p className="mt-3 text-neutral-700">
+        Vestiging {telling.vestigingscode}
+        {telling.type_po && ` (${telling.type_po})`}, opgehaald op {formatMoment(telling.opgehaald_op)}.
+      </p>
+      <p className="mt-2 text-neutral-700">
+        Het aantal in de app is met de hand ingevuld en blijft staan. Wil je dat van DUO, pas het dan aan bij de school.
+      </p>
+    </InfoPopover>
   )
 }
