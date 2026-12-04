@@ -37,7 +37,7 @@ const datumTijd = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'lon
 
 /**
  * Het jaarplan van het gekozen jaar (projectplan.bekijken): kengetallen en de
- * projecten met status, budget en uren. Wijzigen met projectplan.beheren.
+ * projecten met status, budget en uren. Wijzigen met jaarplan.beheren.
  * Het jaar komt uit de jaarkeuze in de kopbalk; bij een ander jaar begint de
  * pagina opnieuw, zonder filters of berichten van het vorige jaar.
  */
@@ -49,7 +49,7 @@ export function JaarplanPage() {
 function Jaarplanpagina({ gekozenJaar }: { gekozenJaar: number }) {
   const { client } = useAuth()
   const { heeftRecht } = useRechten()
-  const magBeheren = heeftRecht('projectplan.beheren')
+  const magBeheren = heeftRecht('jaarplan.beheren')
   const navigate = useNavigate()
   const { zetJaar, herlaadJaren } = useJaar()
   const tabbladen = PAGINAS.jaarplan.tabbladen

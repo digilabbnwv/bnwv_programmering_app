@@ -8,6 +8,7 @@ import { Gegevens, Sectie } from '../components/Sectie'
 import { Laadstatus } from '../components/Melding'
 import { Tekstlink } from '../components/Tekstlink'
 import { Pagina } from '../layout/Pagina'
+import { PaginaLink } from '../layout/PaginaLink'
 import {
   lees,
   PROGRAMMATYPES,
@@ -28,7 +29,7 @@ import { alles, useGegevens } from '../werkbelasting/useGegevens'
 type Dialoog = 'wijzigen' | 'verwijderen'
 
 /**
- * Eén programma (werkbelasting.beheren). Werkt het met scholen, dan staan hier
+ * Eén programma (programmas.beheren). Werkt het met scholen, dan staan hier
  * de scholen die eronder vallen; werkt het met vaste uitvoerders, dan de
  * uitvoerders met hun uren.
  */
@@ -127,9 +128,9 @@ export function ProgrammaDetailPage() {
               {
                 kop: 'School',
                 inhoud: (s) => (
-                  <Tekstlink to={`/scholen/${s.id}`}>
+                  <PaginaLink to={`/scholen/${s.id}`}>
                     {s.naam}
-                  </Tekstlink>
+                  </PaginaLink>
                 ),
               },
               { kop: 'Soort', inhoud: (s) => s.soort },

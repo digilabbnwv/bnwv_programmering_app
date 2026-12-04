@@ -2,11 +2,19 @@ import { describe, expect, it } from 'vitest'
 import { alleItems, hoortBij, initialen, isGroep, kruimels, MAX_ZONDER_ZIJBALK, MENU, SYSTEEM, zichtbaarMenu } from './navigatie'
 import { metJaar, PAGINAS, paginaBij, padPast, plekBij, type PaginaDefinitie } from './paginas'
 
-// Rechten per rol, gelijk aan de seed in de migraties basis_rechten, werkbelasting en organisatie.
-const WERKBELASTING = ['werkbelasting.bekijken', 'werkbelasting.beheren']
-const PROJECTPLAN = ['projectplan.bekijken', 'projectplan.beheren']
+// Rechten per rol, gelijk aan de seed in de migraties basis_rechten, werkbelasting, organisatie, rechtenbeheer en rechten_per_pagina.
+const WERKBELASTING = [
+  'werkbelasting.bekijken',
+  'medewerkers.beheren',
+  'scholen.beheren',
+  'programmas.beheren',
+  'projectgroepen.beheren',
+  'taken.beheren',
+  'staffel.beheren',
+]
+const PROJECTPLAN = ['projectplan.bekijken', 'jaarplan.beheren', 'organisatie.beheren']
 const ROLLEN: Record<string, string[]> = {
-  beheerder: ['app.gebruiken', 'gebruikers.bekijken', 'gebruikers.beheren', 'auditlog.lezen', ...WERKBELASTING, ...PROJECTPLAN],
+  beheerder: ['app.gebruiken', 'gebruikers.bekijken', 'gebruikers.beheren', 'rechten.beheren', 'auditlog.lezen', ...WERKBELASTING, ...PROJECTPLAN],
   mt: ['app.gebruiken', 'werkbelasting.bekijken', ...PROJECTPLAN],
   teamleider: ['app.gebruiken', 'gebruikers.bekijken', ...WERKBELASTING, 'projectplan.bekijken'],
   medewerker: ['app.gebruiken'],
@@ -34,7 +42,7 @@ describe('zichtbaarMenu', () => {
       projectplanner,
       'Inrichting: Jaar en staffel, Organisatie',
     ])
-    expect(systeem('beheerder')).toEqual(['Systeem: Gebruikers, Auditlog'])
+    expect(systeem('beheerder')).toEqual(['Systeem: Gebruikers, Rollen en rechten, Auditlog'])
     expect(menu('teamleider')).toEqual([
       'Start',
       'Mijn werkurenverdeling',

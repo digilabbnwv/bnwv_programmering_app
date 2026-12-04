@@ -95,11 +95,11 @@ Per onderwerp, en binnen een onderwerp naar wat je doet:
 | Groep | Items | Recht |
 | --- | --- | --- |
 | – | Start | `app.gebruiken` |
-| Werkbelasting | Teamoverzicht, Medewerkers | `werkbelasting.bekijken` (Medewerkers alleen-lezen; wijzigen met `werkbelasting.beheren`) |
-| Inzet | Scholen, Programma’s, Projectgroepen, Overige taken | `werkbelasting.beheren` |
+| Werkbelasting | Teamoverzicht, Medewerkers | `werkbelasting.bekijken` (Medewerkers alleen-lezen; wijzigen met `medewerkers.beheren`) |
+| Inzet | Scholen, Programma’s, Projectgroepen, Overige taken | `scholen.beheren`, `programmas.beheren`, `projectgroepen.beheren`, `taken.beheren` |
 | Projectplanner | Dashboard, Jaarplan | `projectplan.bekijken` |
-| Inrichting | Jaar en staffel, Organisatie | `werkbelasting.beheren`, `projectplan.beheren` |
-| Systeem (onderaan) | Gebruikers, Auditlog | `gebruikers.beheren`, `auditlog.lezen` |
+| Inrichting | Jaar en staffel, Organisatie | `staffel.beheren`, `organisatie.beheren` |
+| Systeem (onderaan) | Gebruikers, Rollen en rechten, Auditlog | `gebruikers.beheren`, `rechten.beheren`, `auditlog.lezen` |
 
 - **Teamoverzicht** vervangt de drie rapportagepagina's (zie [tabbladen](#4-tabbladen)).
 - **Projectgroepen** is de brug tussen jaarplan en werkbelasting en wordt
@@ -111,7 +111,7 @@ Per onderwerp, en binnen een onderwerp naar wat je doet:
   leesregels in `20261023120000_werkbelasting.sql` vragen
   `werkbelasting.bekijken`); alleen de routes en de knoppen veranderen.
 - Een groep zonder zichtbare items verdwijnt, zoals nu.
-- Weergave (licht/donker) en uitloggen blijven in het gebruikersmenu rechtsboven.
+- Weergave (licht/donker), Mijn rechten en uitloggen staan in het gebruikersmenu rechtsboven.
 
 ### Weinig items
 

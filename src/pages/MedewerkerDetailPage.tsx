@@ -11,6 +11,7 @@ import { StatusLabel } from '../components/StatusLabel'
 import { Laadstatus } from '../components/Melding'
 import { Tekstlink } from '../components/Tekstlink'
 import { Pagina } from '../layout/Pagina'
+import { PaginaLink } from '../layout/PaginaLink'
 import { PAGINAS } from '../layout/paginas'
 import { Tabbladen, useTabblad } from '../layout/Tabbladen'
 import { indeling, type Afdeling, type Functie } from '../organisatie/api'
@@ -50,14 +51,14 @@ type Dialoog =
  * Eén medewerker in vier tabbladen: gegevens en contract, werk (scholen,
  * programma-uitvoering, projectgroepen, overige taken), extra uren en de
  * werkurenverdeling. Met werkbelasting.bekijken alleen-lezen (MT); wijzigen
- * met werkbelasting.beheren.
+ * met medewerkers.beheren.
  */
 export function MedewerkerDetailPage() {
   const { id = '' } = useParams()
   const tabbladen = PAGINAS.medewerker.tabbladen
   const tab = useTabblad(tabbladen)
   const { heeftRecht } = useRechten()
-  const magBeheren = heeftRecht('werkbelasting.beheren')
+  const magBeheren = heeftRecht('medewerkers.beheren')
   const { client } = useAuth()
   const navigate = useNavigate()
   const laden = useCallback(
@@ -143,15 +144,12 @@ export function MedewerkerDetailPage() {
   const schoolNaam = (schoolId: string | null) => scholen.find((s) => s.id === schoolId)?.naam ?? ''
   const nieuwsteEerst = <T extends { startdatum: string }>(rijen: T[]) =>
     [...rijen].sort((a, b) => b.startdatum.localeCompare(a.startdatum))
-  // Scholen, programma's, projectgroepen en taken zijn alleen te openen met werkbelasting.beheren.
-  const naar = (pad: string, tekst: string) =>
-    magBeheren ? (
-      <Tekstlink to={pad} licht>
-        {tekst}
-      </Tekstlink>
-    ) : (
-      tekst
-    )
+  // Scholen, programma's, projectgroepen en taken alleen als link met het recht van die pagina.
+  const naar = (pad: string, tekst: string) => (
+    <PaginaLink to={pad} licht>
+      {tekst}
+    </PaginaLink>
+  )
 
   return (
     <Pagina

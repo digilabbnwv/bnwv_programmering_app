@@ -14,7 +14,7 @@ import { formatPeriode, loopt, opNaam, vandaag } from '../werkbelasting/opmaak'
 import { TaakFormulier } from '../werkbelasting/TaakFormulier'
 import { alles, useGegevens } from '../werkbelasting/useGegevens'
 
-/** Overzicht van overige taken met hun uitvoerders en uren (werkbelasting.beheren). */
+/** Overzicht van overige taken met hun uitvoerders en uren (taken.beheren). */
 export function TakenPage() {
   const { client } = useAuth()
   const navigate = useNavigate()

@@ -20,7 +20,7 @@ import { alles, useGegevens } from '../werkbelasting/useGegevens'
 
 /**
  * Overzicht van medewerkers (werkbelasting.bekijken; wijzigen met
- * werkbelasting.beheren). Contracturen en de uren die nog niet ingevuld zijn,
+ * medewerkers.beheren). Contracturen en de uren die nog niet ingevuld zijn,
  * per week in het gekozen jaar, zoals in het teamoverzicht.
  */
 export function MedewerkersPage() {
@@ -46,7 +46,7 @@ export function MedewerkersPage() {
   const [ookInactief, setOokInactief] = useState(false)
   const [nieuw, setNieuw] = useState(false)
   // Met werkbelasting.bekijken (MT) alleen-lezen.
-  const magBeheren = useRechten().heeftRecht('werkbelasting.beheren')
+  const magBeheren = useRechten().heeftRecht('medewerkers.beheren')
 
   if (!data) {
     return (

@@ -59,6 +59,12 @@ const PADEN: Record<IcoonNaam, ReactNode> = {
     </>
   ),
   schild: <path d="M12 3l8 3v6c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V6zM9 12l2 2 4-4" />,
+  sleutel: (
+    <>
+      <circle cx="8" cy="15" r="4.5" />
+      <path d="M11.2 11.8L20 3M16 7l3 3M14 9l2 2" />
+    </>
+  ),
   logboek: <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7" />,
 }
 

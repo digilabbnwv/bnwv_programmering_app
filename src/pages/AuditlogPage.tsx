@@ -5,6 +5,7 @@ import { beschrijfActie, type AuditRegel } from '../beheer/auditlog'
 import { Button } from '../components/Button'
 import { Melding } from '../components/Melding'
 import { Pagina } from '../layout/Pagina'
+import { haalRechten, type Recht } from '../rechten/api'
 
 const PER_PAGINA = 50
 
@@ -16,13 +17,15 @@ export function AuditlogPage() {
   const [fout, setFout] = useState<string | null>(null)
   const [namen, setNamen] = useState<Map<string, Gebruiker>>(new Map())
   const [rollen, setRollen] = useState<Rol[]>([])
+  const [rechten, setRechten] = useState<Recht[]>([])
 
   useEffect(() => {
     let actueel = true
-    void Promise.all([haalGebruikers(client), haalRollen(client)]).then(([g, r]) => {
+    void Promise.all([haalGebruikers(client), haalRollen(client), haalRechten(client)]).then(([g, r, rr]) => {
       if (!actueel) return
       if (g.ok) setNamen(new Map(g.data.map((x) => [x.user_id, x])))
       setRollen(r)
+      if (rr.ok) setRechten(rr.data)
     })
     return () => {
       actueel = false
@@ -56,12 +59,13 @@ export function AuditlogPage() {
     return namen.get(id)?.weergavenaam ?? 'Onbekende gebruiker'
   }
   const rolNaam = (id: string) => rollen.find((r) => r.id === id)?.naam ?? id
+  const rechtNaam = (id: string) => rechten.find((r) => r.id === id)?.omschrijving ?? id
 
   const laden = !resultaat || resultaat.pagina !== pagina
   const totaalPaginas = resultaat ? Math.max(1, Math.ceil(resultaat.totaal / PER_PAGINA)) : 1
 
   return (
-    <Pagina titel="Auditlog" intro="Inloggen, wachtwoordwijzigingen en beheeracties, nieuwste eerst.">
+    <Pagina titel="Auditlog" intro="Inloggen, wachtwoordwijzigingen, beheeracties en wijzigingen in rechten, nieuwste eerst.">
       {fout && <Melding soort="fout">{fout}</Melding>}
       {laden && !fout && <p role="status">Bezig met laden…</p>}
 
@@ -80,7 +84,7 @@ export function AuditlogPage() {
                       {formatDatumTijd(r.created_at)}
                     </time>
                     <p>
-                      <span className="font-semibold">{beschrijfActie(r, rolNaam)}</span>{' '}
+                      <span className="font-semibold">{beschrijfActie(r, rolNaam, rechtNaam)}</span>{' '}
                       <span className="block text-ui-sm text-neutral-700 md:inline md:before:content-['_·_']">
                         door {door}
                         {betreft && <> · betreft {betreft}</>}

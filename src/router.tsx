@@ -7,6 +7,8 @@ import { PAGINAS, type PaginaDefinitie } from './layout/paginas'
 import { StartPage } from './pages/StartPage'
 import { GebruikersPage } from './pages/GebruikersPage'
 import { AuditlogPage } from './pages/AuditlogPage'
+import { MijnRechtenPage } from './pages/MijnRechtenPage'
+import { RechtenPage } from './pages/RechtenPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { ScholenPage } from './pages/ScholenPage'
 import { SchoolDetailPage } from './pages/SchoolDetailPage'
@@ -73,6 +75,8 @@ export const router = createHashRouter([
           route(PAGINAS.project, <ProjectPage />),
           route(PAGINAS.organisatie, <OrganisatiePage />),
           route(PAGINAS.gebruikers, <GebruikersPage />),
+          route(PAGINAS.rechten, <RechtenPage />),
+          route(PAGINAS.mijnRechten, <MijnRechtenPage />),
           route(PAGINAS.auditlog, <AuditlogPage />),
           { path: '*', element: <NotFoundPage /> },
         ],

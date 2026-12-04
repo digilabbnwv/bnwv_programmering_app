@@ -11,7 +11,7 @@ import { loopt, opNaam } from '../werkbelasting/opmaak'
 import { ProgrammaFormulier } from '../werkbelasting/ProgrammaFormulier'
 import { alles, useGegevens } from '../werkbelasting/useGegevens'
 
-/** Overzicht van programma's met het aantal scholen of uitvoerders (werkbelasting.beheren). */
+/** Overzicht van programma's met het aantal scholen of uitvoerders (programmas.beheren). */
 export function ProgrammasPage() {
   const { client } = useAuth()
   const navigate = useNavigate()

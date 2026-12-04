@@ -12,6 +12,7 @@ import { Sectie } from '../components/Sectie'
 import { Tekstlink } from '../components/Tekstlink'
 import { AndereJaren, useJaar } from '../layout/JaarProvider'
 import { Pagina } from '../layout/Pagina'
+import { PaginaLink } from '../layout/PaginaLink'
 import { JaarplanStatus } from '../projectplanner/JaarplanStatus'
 import { PAGINAS } from '../layout/paginas'
 import { Tabbladen, useTabblad } from '../layout/Tabbladen'
@@ -371,9 +372,7 @@ function Signalen({ signalen, jaar }: { signalen: Plansignaal[]; jaar: number })
             return (
               <li key={s.soort}>
                 <span className="font-semibold">Geen werkjaar {s.jaar}.</span> Stel {s.jaar} in onder{' '}
-                <Tekstlink to="/staffel">
-                  Jaar en staffel
-                </Tekstlink>
+                <PaginaLink to="/staffel">Jaar en staffel</PaginaLink>
                 ; zonder werkjaar is de capaciteit onbekend.
               </li>
             )
