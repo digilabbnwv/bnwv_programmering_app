@@ -19,6 +19,7 @@ export type IcoonNaam =
   | 'schuiven'
   | 'organisatie'
   | 'schild'
+  | 'sleutel'
   | 'logboek'
 
 /**
@@ -69,7 +70,7 @@ export const PAGINAS = {
       { pad: 'programmas', label: 'Per programma' },
     ],
   },
-  // Met werkbelasting.bekijken alleen-lezen (MT); wijzigen met werkbelasting.beheren.
+  // Met werkbelasting.bekijken alleen-lezen (MT); wijzigen met medewerkers.beheren.
   medewerkers: { pad: '/medewerkers', recht: 'werkbelasting.bekijken', label: 'Medewerkers', icoon: 'personen', metJaar: true },
   medewerker: {
     pad: '/medewerkers/:id',
@@ -83,14 +84,14 @@ export const PAGINAS = {
     ],
   },
 
-  scholen: { pad: '/scholen', recht: 'werkbelasting.beheren', label: 'Scholen', icoon: 'school', metJaar: true },
-  school: { pad: '/scholen/:id', recht: 'werkbelasting.beheren', ouder: 'scholen' },
-  programmas: { pad: '/programmas', recht: 'werkbelasting.beheren', label: 'Programma’s', icoon: 'lagen' },
-  programma: { pad: '/programmas/:id', recht: 'werkbelasting.beheren', ouder: 'programmas' },
-  projectgroepen: { pad: '/projectgroepen', recht: 'werkbelasting.beheren', label: 'Projectgroepen', icoon: 'groep' },
-  projectgroep: { pad: '/projectgroepen/:id', recht: 'werkbelasting.beheren', ouder: 'projectgroepen' },
-  taken: { pad: '/taken', recht: 'werkbelasting.beheren', label: 'Overige taken', icoon: 'lijst' },
-  taak: { pad: '/taken/:id', recht: 'werkbelasting.beheren', ouder: 'taken' },
+  scholen: { pad: '/scholen', recht: 'scholen.beheren', label: 'Scholen', icoon: 'school', metJaar: true },
+  school: { pad: '/scholen/:id', recht: 'scholen.beheren', ouder: 'scholen' },
+  programmas: { pad: '/programmas', recht: 'programmas.beheren', label: 'Programma’s', icoon: 'lagen' },
+  programma: { pad: '/programmas/:id', recht: 'programmas.beheren', ouder: 'programmas' },
+  projectgroepen: { pad: '/projectgroepen', recht: 'projectgroepen.beheren', label: 'Projectgroepen', icoon: 'groep' },
+  projectgroep: { pad: '/projectgroepen/:id', recht: 'projectgroepen.beheren', ouder: 'projectgroepen' },
+  taken: { pad: '/taken', recht: 'taken.beheren', label: 'Overige taken', icoon: 'lijst' },
+  taak: { pad: '/taken/:id', recht: 'taken.beheren', ouder: 'taken' },
 
   projectplanner: {
     pad: '/projectplanner',
@@ -119,10 +120,23 @@ export const PAGINAS = {
   },
   project: { pad: '/projecten/:id', recht: 'projectplan.bekijken', ouder: 'jaarplan' },
 
-  staffel: { pad: '/staffel', recht: 'werkbelasting.beheren', label: 'Jaar en staffel', icoon: 'schuiven', metJaar: true },
-  organisatie: { pad: '/organisatie', recht: 'projectplan.beheren', label: 'Organisatie', icoon: 'organisatie' },
+  staffel: { pad: '/staffel', recht: 'staffel.beheren', label: 'Jaar en staffel', icoon: 'schuiven', metJaar: true },
+  organisatie: { pad: '/organisatie', recht: 'organisatie.beheren', label: 'Organisatie', icoon: 'organisatie' },
 
   gebruikers: { pad: '/gebruikers', recht: 'gebruikers.beheren', label: 'Gebruikers', icoon: 'schild' },
+  rechten: {
+    pad: '/rechten',
+    recht: 'rechten.beheren',
+    label: 'Rollen en rechten',
+    icoon: 'sleutel',
+    tabbladen: [
+      { pad: '', label: 'Per rol' },
+      { pad: 'personen', label: 'Per persoon' },
+      { pad: 'rechten', label: 'Per recht' },
+    ],
+  },
+  // Voor iedereen, via het gebruikersmenu; niet in het hoofdmenu.
+  mijnRechten: { pad: '/mijn-rechten', recht: 'app.gebruiken' },
   auditlog: { pad: '/auditlog', recht: 'auditlog.lezen', label: 'Auditlog', icoon: 'logboek' },
 } as const satisfies Record<string, PaginaDefinitie>
 

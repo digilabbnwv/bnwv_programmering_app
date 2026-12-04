@@ -3,7 +3,7 @@ import { voerUit, type Meldingen, type Resultaat } from '../werkbelasting/api'
 
 /**
  * Afdelingen, functies en takken (migratie organisatie). Iedereen leest ze;
- * wijzigen kan met projectplan.beheren. Zie docs/projectplanner.md.
+ * wijzigen kan met organisatie.beheren. Zie docs/projectplanner.md.
  */
 
 export interface Afdeling {

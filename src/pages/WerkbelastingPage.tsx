@@ -85,13 +85,13 @@ export function NaarWerkurenverdeling() {
  * zonder paginakop: voor Mijn werkurenverdeling en het tabblad op de
  * medewerkerpagina. Iedereen kan de eigen verdeling zien; RLS laat anderen
  * alleen toe met werkbelasting.bekijken. Toelichting en vaststellen:
- * werkbelasting.beheren.
+ * medewerkers.beheren.
  */
 export function Werkurenverdeling({ medewerkerId: id }: { medewerkerId: string }) {
   const { jaar } = useJaar()
   const { client } = useAuth()
   const { heeftRecht } = useRechten()
-  const magBeheren = heeftRecht('werkbelasting.beheren')
+  const magBeheren = heeftRecht('medewerkers.beheren')
   const laden = useCallback(async () => {
     const res = await laadRapportage(client, jaar)
     return res.ok ? { ok: true as const, data: { jaar, gegevens: res.data } } : res

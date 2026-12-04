@@ -21,7 +21,7 @@ type Dialoog =
   | { soort: 'tak'; tak: Tak | null; afdelingId: string }
   | { soort: 'tak-verwijderen'; tak: Tak }
 
-/** Afdelingen met hun functies en takken (projectplan.beheren). */
+/** Afdelingen met hun functies en takken (organisatie.beheren). */
 export function OrganisatiePage() {
   const { client } = useAuth()
   const laden = useCallback(

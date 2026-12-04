@@ -29,7 +29,7 @@ type Dialoog =
   | { soort: 'schijf'; schijf: StaffelSchijf | null; schoolsoort: Schoolsoort }
   | { soort: 'schijf-verwijderen'; schijf: StaffelSchijf }
 
-/** Jaarinstellingen en staffel per jaar en soort school (werkbelasting.beheren). */
+/** Jaarinstellingen en staffel per jaar en soort school (staffel.beheren). */
 export function StaffelPage() {
   const { client } = useAuth()
   const laden = useCallback(

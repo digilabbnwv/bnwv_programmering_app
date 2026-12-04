@@ -21,6 +21,30 @@ describe('beschrijfActie', () => {
     ).toBe('Rol gewijzigd: Medewerker → Teamleider')
   })
 
+  it('beschrijft wijzigingen in rechten', () => {
+    const rechtNaam = (id: string) => (id === 'projectplan.bekijken' ? 'Projectplanner bekijken' : id)
+    expect(
+      beschrijfActie(
+        { action: 'rechten.rol_recht_gegeven', details: { rol: 'teamleider', recht: 'projectplan.bekijken' } },
+        rolNaam,
+        rechtNaam,
+      ),
+    ).toBe('Recht aan rol gegeven: Projectplanner bekijken (Teamleider)')
+    expect(
+      beschrijfActie(
+        {
+          action: 'rechten.persoon_recht_gegeven',
+          details: { recht: 'projectplan.bekijken', reden: 'Vervanging', geldig_tot: '2026-12-31' },
+        },
+        rolNaam,
+        rechtNaam,
+      ),
+    ).toBe('Persoonlijk recht gegeven: Projectplanner bekijken, tot en met 31-12-2026, reden: Vervanging')
+    expect(
+      beschrijfActie({ action: 'rechten.persoon_recht_gegeven', details: { recht: 'x', reden: 'y', geldig_tot: null } }, rolNaam),
+    ).toBe('Persoonlijk recht gegeven: x, zonder einddatum, reden: y')
+  })
+
   it('valt terug op de technische naam bij een onbekende actie', () => {
     expect(beschrijfActie({ action: 'iets.nieuws', details: {} }, rolNaam)).toBe('iets.nieuws')
   })

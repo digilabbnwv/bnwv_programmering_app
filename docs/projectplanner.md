@@ -269,10 +269,11 @@ zijn dan zichtbaar als afwijking.
 | Recht | Rollen | Mag |
 | --- | --- | --- |
 | `projectplan.bekijken` | mt, teamleider, beheerder | jaarplan en dashboard zien |
-| `projectplan.beheren` | mt, beheerder | projecten, status, budget en inzet wijzigen; fase van het jaarplan zetten |
+| `jaarplan.beheren` (was `projectplan.beheren`) | mt, beheerder | projecten, status, budget en inzet wijzigen; fase van het jaarplan zetten; vereist `projectplan.bekijken` |
+| `organisatie.beheren` (was `projectplan.beheren`) | mt, beheerder | afdelingen, functies en takken wijzigen |
 | `projectplan.indienen` | medewerker, teamleider | eigen projecten indienen en wijzigen zolang de fase `wensen` is (fase 7) |
 | `werkbelasting.bekijken` | mt, teamleider, beheerder | mt: alle afdelingen; teamleider: eigen afdeling (fase 6) |
-| `werkbelasting.beheren` (bestaand) | teamleider, beheerder | onder meer deelnemers koppelen; teamleider: eigen afdeling (fase 6) |
+| `projectgroepen.beheren` (was `werkbelasting.beheren`) | teamleider, beheerder | onder meer deelnemers koppelen; teamleider: eigen afdeling (fase 6) |
 
 ## 7. Drukte per week
 

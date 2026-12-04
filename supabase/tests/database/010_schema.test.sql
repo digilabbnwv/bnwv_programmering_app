@@ -49,15 +49,15 @@ select is(
         'extra_uren_opslaan', 'functie_opslaan',
         'inzet_opslaan', 'jaarplan_definitief', 'jaarplan_heropenen', 'jaarplan_importeren', 'jaarplan_opslaan',
         'jaarplan_verwijderen',
-        'list_users', 'medewerker_opslaan', 'organisatie_verwijderen', 'programma_opslaan', 'programma_overdragen',
+        'list_users', 'medewerker_opslaan', 'mijn_rechten', 'organisatie_verwijderen', 'persoon_recht_geven', 'persoon_recht_intrekken', 'programma_opslaan', 'programma_overdragen',
         'programma_uitvoerder_opslaan', 'project_naar_projectgroep', 'project_opslaan', 'projectgroep_opslaan', 'projectjaar_opslaan',
-        'projectplan_verwijderen',
+        'projectplan_verwijderen', 'rechten_historie', 'rechten_personen', 'rol_recht_zetten',
         'school_brin_koppelen', 'school_jaargegevens_opslaan', 'school_jaargegevens_overnemen', 'school_opslaan',
         'school_toewijzen',
         'staffel_schijf_opslaan', 'taak_opslaan', 'taak_overdragen', 'tak_opslaan', 'toelichting_opslaan',
         'toewijzing_wijzigen', 'uitvoerder_opslaan', 'werkbelasting_heropenen', 'werkbelasting_vaststellen', 'werkbelasting_verwijderen',
         'werkjaar_opslaan'],
-  'authenticated kan in public alleen list_users en de functies van werkbelasting, organisatie en projectplanner uitvoeren'
+  'authenticated kan in public alleen list_users en de functies van werkbelasting, organisatie, projectplanner en rechtenbeheer uitvoeren'
 );
 
 select is(
@@ -88,13 +88,17 @@ select results_eq(
   $$ values
        ('alleen-lezen', array['app.gebruiken']),
        ('beheerder',    array['app.gebruiken', 'auditlog.lezen', 'gebruikers.beheren', 'gebruikers.bekijken',
-                              'projectplan.beheren', 'projectplan.bekijken',
-                              'werkbelasting.beheren', 'werkbelasting.bekijken']),
-       ('medewerker',   array['app.gebruiken']),
-       ('mt',           array['app.gebruiken', 'projectplan.beheren', 'projectplan.bekijken',
+                              'jaarplan.beheren', 'medewerkers.beheren', 'organisatie.beheren',
+                              'programmas.beheren', 'projectgroepen.beheren', 'projectplan.bekijken',
+                              'rechten.beheren', 'scholen.beheren', 'staffel.beheren', 'taken.beheren',
                               'werkbelasting.bekijken']),
-       ('teamleider',   array['app.gebruiken', 'gebruikers.bekijken', 'projectplan.bekijken',
-                              'werkbelasting.beheren', 'werkbelasting.bekijken']) $$,
+       ('medewerker',   array['app.gebruiken']),
+       ('mt',           array['app.gebruiken', 'jaarplan.beheren', 'organisatie.beheren', 'projectplan.bekijken',
+                              'werkbelasting.bekijken']),
+       ('teamleider',   array['app.gebruiken', 'gebruikers.bekijken', 'medewerkers.beheren',
+                              'programmas.beheren', 'projectgroepen.beheren', 'projectplan.bekijken',
+                              'scholen.beheren', 'staffel.beheren', 'taken.beheren',
+                              'werkbelasting.bekijken']) $$,
   'rechten per rol zoals afgesproken'
 );
 

@@ -37,13 +37,13 @@ type Dialoog =
   | { soort: 'inzet-verwijderen'; inzet: Inzet }
   | { soort: 'projectgroep' }
 
-/** Eén project met zijn jaren, status, budget en inzet (projectplan.bekijken; wijzigen met projectplan.beheren). */
+/** Eén project met zijn jaren, status, budget en inzet (projectplan.bekijken; wijzigen met jaarplan.beheren). */
 export function ProjectPage() {
   const { id = '' } = useParams()
   const [zoek] = useSearchParams()
   const { client } = useAuth()
   const { heeftRecht } = useRechten()
-  const magBeheren = heeftRecht('projectplan.beheren')
+  const magBeheren = heeftRecht('jaarplan.beheren')
   const navigate = useNavigate()
   const laden = useCallback(
     async () =>
@@ -99,7 +99,7 @@ export function ProjectPage() {
     .map((j) => j.jaar)
   const projectgroep = projectgroepen.find((g) => g.project_id === project.id)
   const isAkkoord = projectjaren.some((p) => p.status === 'akkoord')
-  const naarProjectgroep = heeftRecht('werkbelasting.beheren')
+  const naarProjectgroep = heeftRecht('projectgroepen.beheren')
   const functie = (functieId: string) => functies.find((f) => f.id === functieId)
   const naam = (lijst: { id: string; naam: string }[], zoekId: string | null) => lijst.find((x) => x.id === zoekId)?.naam ?? ''
 

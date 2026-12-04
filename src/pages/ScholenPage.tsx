@@ -10,6 +10,7 @@ import { Tekstlink } from '../components/Tekstlink'
 import { TextField } from '../components/TextField'
 import { useJaar } from '../layout/JaarProvider'
 import { Pagina } from '../layout/Pagina'
+import { PaginaLink } from '../layout/PaginaLink'
 import { PAGINAS } from '../layout/paginas'
 import {
   lees,
@@ -33,7 +34,7 @@ import { alles, useGegevens } from '../werkbelasting/useGegevens'
 
 /**
  * Overzicht van scholen met de huidige medewerker en de uren van het gekozen
- * jaar (werkbelasting.beheren). Voor een nieuw jaar kun je de leerlingaantallen
+ * jaar (scholen.beheren). Voor een nieuw jaar kun je de leerlingaantallen
  * van het jaar ervoor in één keer overnemen; de telling van DUO komt elke maand binnen.
  */
 export function ScholenPage() {
@@ -158,16 +159,14 @@ export function ScholenPage() {
         <div className="mb-6">
           <Melding soort="info">
             Voor {jaar} zijn nog geen jaarinstellingen, dus de uren zijn onbekend. Voeg het jaar toe bij{' '}
-            <Tekstlink to={PAGINAS.staffel.pad}>Jaar en staffel</Tekstlink> of kies bovenaan een ander jaar.
+            <PaginaLink to={PAGINAS.staffel.pad}>Jaar en staffel</PaginaLink> of kies bovenaan een ander jaar.
           </Melding>
         </div>
       )}
       {laatsteJaar === jaar && (
         <p className="mb-6 max-w-prose text-ui-sm text-neutral-700">
           Wil je {jaar + 1} voorbereiden? Voeg het jaar eerst toe bij{' '}
-          <Tekstlink to="/staffel">
-            Jaar en staffel
-          </Tekstlink>
+          <PaginaLink to={PAGINAS.staffel.pad}>Jaar en staffel</PaginaLink>
           . Daarna kun je hier de leerlingaantallen van {jaar} overnemen.
         </p>
       )}

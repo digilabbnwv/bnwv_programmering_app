@@ -14,7 +14,7 @@ import { formatPeriode, loopt, opNaam, vandaag } from '../werkbelasting/opmaak'
 import { ProjectgroepFormulier } from '../werkbelasting/ProjectgroepFormulier'
 import { alles, useGegevens } from '../werkbelasting/useGegevens'
 
-/** Overzicht van projectgroepen met deelnemers en uren (werkbelasting.beheren). */
+/** Overzicht van projectgroepen met deelnemers en uren (projectgroepen.beheren). */
 export function ProjectgroepenPage() {
   const { client } = useAuth()
   const navigate = useNavigate()

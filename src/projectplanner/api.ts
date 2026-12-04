@@ -3,7 +3,7 @@ import { voerUit, type Meldingen, type Resultaat } from '../werkbelasting/api'
 
 /**
  * Jaarplannen, projecten, projectjaren en inzet (migratie projectplanner).
- * Lezen met projectplan.bekijken, wijzigen met projectplan.beheren.
+ * Lezen met projectplan.bekijken, wijzigen met jaarplan.beheren.
  * Zie docs/projectplanner.md.
  */
 

@@ -198,6 +198,9 @@ function Kop({ menu, systeem, metZijbalk }: { menu: NavRegel[]; systeem: NavRege
           <p className="text-ui-sm leading-tight">
             <span className="block font-semibold">{weergavenaam ?? 'Ingelogd'}</span>
             {rolNaam && <span className="block text-neutral-700">{rolNaam}</span>}
+            <Link to={PAGINAS.mijnRechten.pad} className="mt-1 block font-semibold underline underline-offset-4">
+              Mijn rechten
+            </Link>
           </p>
           <Button variant="secundair" onClick={uitloggenNaarStart}>
             Uitloggen
@@ -341,6 +344,13 @@ function Gebruikersmenu({ naam, rol, onUitloggen }: { naam: string | null; rol: 
           <ThemaKeuze />
         </div>
         <div className="pt-2">
+          <Link
+            to={PAGINAS.mijnRechten.pad}
+            onClick={() => setOpen(false)}
+            className="block border-l-[3px] border-transparent px-4 py-2.5 font-medium hover:bg-neutral-100"
+          >
+            Mijn rechten
+          </Link>
           <button
             type="button"
             onClick={onUitloggen}

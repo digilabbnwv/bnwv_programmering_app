@@ -2,9 +2,10 @@ import { createContext, use, useEffect, useState, type ReactNode } from 'react'
 import { useAuth } from './AuthProvider'
 
 /**
- * Profiel en rechten van de ingelogde gebruiker, uit de database (RLS laat
- * alleen de eigen rij en de rechten van de eigen rol zien). Alleen voor de
- * interface: knoppen en pagina's verbergen. De database dwingt het af.
+ * Profiel en rechten van de ingelogde gebruiker, uit de database: de rechten
+ * komen uit mijn_rechten(), dus via de rol en persoonlijk, precies zoals
+ * private.authorize() ze toelaat. Alleen voor de interface: knoppen en
+ * pagina's verbergen. De database dwingt het af.
  */
 export interface Rechten {
   laden: boolean
@@ -41,14 +42,14 @@ export function RechtenProvider({ children }: { children: ReactNode }) {
       const [profiel, rolRij, rechten] = await Promise.all([
         client.from('profiles').select('weergavenaam').eq('user_id', userId).maybeSingle(),
         client.from('roles').select('naam').eq('id', rol).maybeSingle(),
-        client.from('role_permissions').select('permission_id').eq('role_id', rol),
+        client.rpc('mijn_rechten'),
       ])
       if (!actueel) return
       setGegevens({
         userId,
         weergavenaam: (profiel.data?.weergavenaam as string | undefined) ?? null,
         rolNaam: (rolRij.data?.naam as string | undefined) ?? null,
-        rechten: new Set((rechten.data ?? []).map((r) => r.permission_id as string)),
+        rechten: new Set(((rechten.data ?? []) as { permission_id: string }[]).map((r) => r.permission_id)),
       })
     })()
     return () => {

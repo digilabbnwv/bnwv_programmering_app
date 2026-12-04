@@ -19,8 +19,9 @@ Meld een kwetsbaarheid niet in een openbaar issue. De repository is publiek. Geb
 
 - **RLS overal:** Row Level Security staat aan op elke tabel. `anon` mag niets en `authenticated` mag alleen lezen. Wijzigen gaat alleen via databasefuncties:
   - gebruikers en rollen via functies die alleen de service role mag uitvoeren, dus alleen via de Edge Functions;
-  - de werkbelasting (scholen, medewerkers, projectgroepen, staffel) via functies die de frontend aanroept. Elke functie eist eerst het recht `werkbelasting.beheren` via `private.authorize()`, dus ook AAL2;
-  - de organisatie (afdelingen, functies, takken) en de projectplanner (jaarplannen, projecten, projectjaren, inzet) op dezelfde manier, met het recht `projectplan.beheren` (rollen mt en beheerder).
+  - de werkbelasting via functies die de frontend aanroept. Elke functie eist eerst het beheerrecht van zijn pagina via `private.vereis_recht()` en dus `private.authorize()` (ook AAL2): `medewerkers.beheren`, `scholen.beheren`, `programmas.beheren`, `projectgroepen.beheren`, `taken.beheren` of `staffel.beheren`. Bij verwijderen hangt het recht af van de tabel;
+  - de organisatie (afdelingen, functies, takken) op dezelfde manier met `organisatie.beheren`, en de projectplanner (jaarplannen, projecten, projectjaren, inzet) met `jaarplan.beheren`;
+  - rechten per rol en per persoon via functies die eerst `rechten.beheren` eisen (alleen de beheerder).
 
   De lijst met functies die `authenticated` mag uitvoeren staat vast in een pgTAP-test.
 - **Werkbelasting lezen:** een medewerker ziet alleen de eigen gegevens (de medewerker die aan het eigen account gekoppeld is). Het hele team zien vereist `werkbelasting.bekijken`. Scholen, staffel, projectgroepen, afdelingen, functies en takken zijn voor iedereen met `app.gebruiken` leesbaar. De projectplanner (jaarplannen, projecten, budgetten, inzet) vereist `projectplan.bekijken` (mt, teamleider, beheerder).
@@ -29,13 +30,20 @@ Meld een kwetsbaarheid niet in een openbaar issue. De repository is publiek. Geb
   - AAL2 (2FA gedaan);
   - een actief account;
   - een definitief wachtwoord;
-  - dat de rol in het token nog de rol in de database is.
+  - dat de rol in het token nog de rol in de database is;
+  - dat de rol het recht heeft, of de persoon een persoonlijk recht dat nog niet verlopen is.
 
-  Na een rolwijziging of deactivering verliest een nog geldig token dus direct zijn rechten.
+  Na een rolwijziging of deactivering verliest een nog geldig token dus direct zijn rechten. Een persoonlijk recht geven, intrekken of laten verlopen werkt ook direct, want `authorize()` leest de database.
+- **Rechtenbeheer:** welke rollen en rechten er zijn, staat in de code. In de app kies je welke rol welk recht heeft en welke persoon er een recht bij krijgt. Regels, afgedwongen in de database:
+  - een persoonlijk recht kan alleen iets toevoegen, nooit afnemen, en heeft een verplichte reden en eventueel een einddatum;
+  - gevoelige rechten (`app.gebruiken`, `gebruikers.beheren`, `rechten.beheren`, `auditlog.lezen`) gaan alleen via een rol;
+  - een recht met een vereist recht (bijv. `scholen.beheren` vereist `werkbelasting.bekijken`) kun je pas geven als de rol of persoon het vereiste recht heeft, en het vereiste recht kan niet weg zolang het nodig is;
+  - niemand geeft zichzelf rechten: geen persoonlijk recht aan jezelf en geen nieuw recht aan je eigen rol;
+  - de beheerder houdt altijd `app.gebruiken`, `gebruikers.beheren` en `rechten.beheren` (trigger). Samen met "er blijft altijd een actieve beheerder" kan niemand de organisatie buitensluiten.
 - **Rol nooit uit gebruikersgegevens:** de rol komt uit `user_roles`, nooit uit `user_metadata`, want die kan de gebruiker zelf aanpassen. Een access token hook zet de rol in het token en weigert tokens voor gedeactiveerde accounts, ook bij het verversen.
 - **Beheerdersregels in triggers:** een beheerder kan zichzelf de rol niet afnemen en er blijft altijd een actieve beheerder. Omdat dit in triggers zit, geldt het ook voor SQL rechtstreeks in het dashboard.
 - **Gebruikersbeheer:** dat loopt via de Edge Function `admin-users`. Die eist AAL2, en de databasefuncties controleren het recht nog een keer. Een rolwijziging, deactivering of reset trekt de sessies van de gebruiker in.
-- **Auditlog:** de auditlog legt inloggen, wachtwoordwijzigingen, alle beheeracties en elke wijziging in de werkbelasting vast. Triggers blokkeren wijzigen, verwijderen en leegmaken, ook voor de service role. Alleen het recht `auditlog.lezen` kan hem lezen.
+- **Auditlog:** de auditlog legt inloggen, wachtwoordwijzigingen, alle beheeracties, elke wijziging in rechten (per rol en per persoon, met reden en einddatum) en elke wijziging in de werkbelasting vast. Triggers blokkeren wijzigen, verwijderen en leegmaken, ook voor de service role. Alleen het recht `auditlog.lezen` kan hem lezen.
 
 ### Frontend
 

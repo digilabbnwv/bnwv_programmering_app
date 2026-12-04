@@ -11,7 +11,7 @@ team op te vragen. Uitgangspunt is de memo 2026 van Ingeborg.
 | Zichtbaarheid | Een medewerker ziet alleen de eigen gegevens. Teamleider en beheerder zien en beheren het hele team. |
 | Staffel | Beheerbaar in de app, per jaar en per soort school (PO, VO, KDV). |
 | Realisatie | Alleen planning. Uren schrijven valt buiten deze opzet. |
-| Schrijven | Databasefuncties die 2FA en het recht `werkbelasting.beheren` eisen en de auditlog schrijven. Geen Edge Function. |
+| Schrijven | Databasefuncties die 2FA en het beheerrecht van de pagina eisen (zie hieronder) en de auditlog schrijven. Geen Edge Function. |
 
 ## Rekenregels (zoals de memo)
 
@@ -92,7 +92,14 @@ Afspraken:
 | --- | --- | --- |
 | `app.gebruiken` | alle | eigen werkbelasting, scholen, projectgroepen en staffel lezen |
 | `werkbelasting.bekijken` | teamleider, beheerder | werkbelasting van het hele team zien |
-| `werkbelasting.beheren` | teamleider, beheerder | alles hierboven wijzigen |
+| `medewerkers.beheren` | teamleider, beheerder | medewerkers, contracten, extra uren, toelichting; werkurenverdeling vaststellen |
+| `scholen.beheren` | teamleider, beheerder | scholen, leerlingaantallen, DUO, medewerkers aan scholen koppelen |
+| `programmas.beheren` | teamleider, beheerder | programma’s en hun uitvoerders |
+| `projectgroepen.beheren` | teamleider, beheerder | projectgroepen en deelnemers |
+| `taken.beheren` | teamleider, beheerder | overige taken en uitvoerders |
+| `staffel.beheren` | teamleider, beheerder | jaarinstellingen en staffel |
+
+Tot december 2026 was dit één recht, `werkbelasting.beheren`. De beheerrechten behalve `staffel.beheren` vereisen `werkbelasting.bekijken`, want die pagina's tonen ook wie waar werkt. Rechten per rol en per persoon beheer je op Systeem → Rollen en rechten.
 
 Het MT (rol `mt`) heeft `werkbelasting.bekijken`, maar wijzigt niets. Zie
 [projectplanner.md](projectplanner.md#rechten) voor de rechten van de projectplanner.
@@ -107,7 +114,7 @@ Het MT (rol `mt`) heeft `werkbelasting.bekijken`, maar wijzigt niets. Zie
    **Overige taken**: gegevens, uitvoerders met uren en periode, overdragen aan een collega per datum.
 5. **Rapportage** (`werkbelasting.bekijken`), drie pagina's met hetzelfde jaar (`?jaar=`): **Signalen** (`/rapportage/signalen`, ook via `/rapportage`) met kengetallen en aandachtspunten; **Verdeling per programma** (`/rapportage/programmas`) met de uren per programma, totaal en per medewerker; **Verdeling per medewerker** (`/rapportage/medewerkers`) met filters, sorteren en uren of percentages.
    **Werkurenverdeling** (`/werkbelasting/:id`): de memo per medewerker, printbaar, met toelichting. De scholen staan met hun programma, programma-uitvoering heeft een eigen blok; de verdeling van de werkuren splitst de programma-uren per programma. Iedereen ziet de eigen verdeling.
-   **Vaststellen** (`werkbelasting.beheren`) bewaart de totalen van dat moment. Wijken de uren later af, dan meldt de pagina dat de gegevens na het vaststellen zijn gewijzigd. "Terug naar concept" heft de vaststelling op.
+   **Vaststellen** (`medewerkers.beheren`) bewaart de totalen van dat moment. Wijken de uren later af, dan meldt de pagina dat de gegevens na het vaststellen zijn gewijzigd. "Terug naar concept" heft de vaststelling op.
 6. **Dashboard (Start)**: mijn verdeling (grafiek), mijn programma's, mijn scholen, mijn projectgroepen, signalen. Het teamblok toont ook de uren per programma.
 
 Signalen: overbelast (negatief nog niet ingevuld), geen contract, school zonder medewerker, projectgroep zonder deelnemers, taak zonder uitvoerder.

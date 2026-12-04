@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from '../auth/AuthProvider'
+import { useRechten } from '../auth/RechtenProvider'
 import { Button } from '../components/Button'
 import { Dialoog } from '../components/Dialoog'
 import { Melding } from '../components/Melding'
 import { SelectField } from '../components/SelectField'
+import { Tekstlink } from '../components/Tekstlink'
+import { PAGINAS } from '../layout/paginas'
 import { beheer, type BeheerActie, type Gebruiker, type Rol } from './api'
 import { TijdelijkWachtwoord } from './TijdelijkWachtwoord'
 
@@ -28,6 +31,7 @@ export function GebruikerBeheren({
 }) {
   const { client } = useAuth()
   const [rol, setRol] = useState(gebruiker.role_id ?? '')
+  const { heeftRecht } = useRechten()
   const [bevestig, setBevestig] = useState<Bevestiging>(null)
   const [bezig, setBezig] = useState(false)
   const [fout, setFout] = useState<string | null>(null)
@@ -96,6 +100,15 @@ export function GebruikerBeheren({
             >
               Rol opslaan
             </Button>
+            {heeftRecht('rechten.beheren') && (
+              <p className="text-ui-sm">
+                <Tekstlink
+                  to={{ pathname: `${PAGINAS.rechten.pad}/personen`, search: `?persoon=${encodeURIComponent(gebruiker.user_id)}` }}
+                >
+                  Rechten van {naam} bekijken
+                </Tekstlink>
+              </p>
+            )}
           </section>
 
           <section aria-labelledby="beheer-account" className="space-y-3 border-t border-neutral-200 pt-5">

@@ -45,7 +45,7 @@ export const MENU: readonly NavRegel[] = [
 /** Onderaan de zijbalk: beheer van de app zelf. */
 export const SYSTEEM: NavGroep = {
   label: 'Systeem',
-  items: [PAGINAS.gebruikers, PAGINAS.auditlog],
+  items: [PAGINAS.gebruikers, PAGINAS.rechten, PAGINAS.auditlog],
 }
 
 /**

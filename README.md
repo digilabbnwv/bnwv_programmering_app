@@ -1,6 +1,6 @@
 # BNWV Intern
 
-Interne webapplicatie van Bibliotheek Noordwest Veluwe. Medewerkers loggen in met een persoonlijk account en tweestapsverificatie (2FA). Elke medewerker heeft één rol, en de rol bepaalt wat iemand mag.
+Interne webapplicatie van Bibliotheek Noordwest Veluwe. Medewerkers loggen in met een persoonlijk account en tweestapsverificatie (2FA). Elke medewerker heeft één rol, en de rol bepaalt wat iemand mag. Een beheerder kan iemand daarbovenop een persoonlijk recht geven.
 
 Dit is het fundament: inloggen, 2FA, rollen en rechten, gebruikersbeheer, auditlog, layout en deployment. De inhoudelijke onderdelen komen later.
 
@@ -234,9 +234,12 @@ Alle volgende accounts maakt een beheerder aan in de app, onder **Gebruikers**.
 
 ## Rollen en rechten uitbreiden
 
-Rollen en rechten staan in de database (`roles`, `permissions`, `role_permissions`).
+Rollen en rechten staan in de database (`roles`, `permissions`, `role_permissions`, `user_permissions`).
 
-- **Nieuw recht:** schrijf een migratie die het recht toevoegt aan `permissions` en koppelt aan rollen in `role_permissions`. Gebruik in nieuwe RLS-policies `(select private.authorize('naam.van.recht'))`.
+- **Wat in de code staat:** welke rollen en rechten er zijn. Een recht werkt alleen als een policy of functie het controleert, dus een nieuw recht of een nieuwe rol is altijd een migratie.
+- **Wat in de app staat:** welke rol welk recht heeft en welke persoon een extra recht krijgt. Dat beheer je op **Systeem → Rollen en rechten** (recht `rechten.beheren`). Daar zie je ook per rol, per persoon en per recht wie wat heeft, met de wijzigingen uit de auditlog. Iedereen ziet de eigen rechten op **Mijn rechten** in het gebruikersmenu.
+- **Nieuw recht:** schrijf een migratie die het recht toevoegt aan `permissions`, met `onderdeel`, `uitleg` (in gewone taal, voor Mijn rechten en de beheerpagina), `volgorde`, eventueel `vereist` (een recht dat eerst nodig is, bijvoorbeeld omdat de pagina ook gegevens onder dat recht toont) en, voor gevoelige rechten, `alleen_via_rol = true`. Koppel het eventueel aan rollen in `role_permissions`. Gebruik in nieuwe RLS-policies `(select private.authorize('naam.van.recht'))` en in schrijffuncties `perform private.vereis_recht('naam.van.recht')`; die kijken naar de rol én naar persoonlijke rechten. Bekijkrechten zijn er per domein (waar ze echt gegevens afschermen), beheerrechten per pagina.
+- **Regels:** een persoonlijk recht komt altijd bovenop de rol, met een reden en eventueel een einddatum (tot en met die dag). Niemand geeft zichzelf rechten, ook niet via de eigen rol. De beheerder houdt altijd `app.gebruiken`, `gebruikers.beheren` en `rechten.beheren`. Elke wijziging komt via triggers in de auditlog, ook wijzigingen uit migraties of het dashboard.
 - **Nieuwe pagina:** voeg een route toe in [src/router.tsx](src/router.tsx) met `VereistRecht`, en een menu-item in [src/layout/navigatie.ts](src/layout/navigatie.ts). Het verbergen in de interface is alleen gemak voor de gebruiker; de policy in de database beslist.
 - **Nieuwe tabel:** zet RLS aan en geef `authenticated` alleen `select`. De test `010_schema` faalt als een tabel zonder RLS staat, of als `anon` of `authenticated` meer mag.
 
