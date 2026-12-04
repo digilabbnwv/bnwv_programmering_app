@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { duoCode, duoStatus, peiljaarBij, rondeTekst, standaardKeuze, type BrinVoorstel, type DuoRonde, type DuoTelling } from './duo'
+import { duoAfwijking, duoCode, peiljaarBij, rondeTekst, standaardKeuze, type BrinVoorstel, type DuoRonde, type DuoTelling } from './duo'
 
 const telling = (aantal: number | null): DuoTelling => ({
   vestigingscode: '21NK00',
@@ -23,20 +23,16 @@ describe('peiljaarBij', () => {
   })
 })
 
-describe('duoStatus', () => {
-  it('toont het label DUO bij een aantal van DUO', () => {
-    expect(duoStatus({ leerlingaantal: 298, van_duo: true }, telling(298))).toEqual({ soort: 'duo' })
+describe('duoAfwijking', () => {
+  it('geeft de telling van DUO als het aantal in de app afwijkt', () => {
+    expect(duoAfwijking({ leerlingaantal: 310 }, telling(425))).toMatchObject({ aantal: 425, peiljaar: 2025 })
   })
 
-  it('toont de telling van DUO als een handmatig aantal afwijkt', () => {
-    expect(duoStatus({ leerlingaantal: 310, van_duo: false }, telling(298))).toEqual({ soort: 'verschil', aantal: 298 })
-  })
-
-  it('toont niets als het gelijk is, onbekend is of er geen telling is', () => {
-    expect(duoStatus({ leerlingaantal: 298, van_duo: false }, telling(298))).toBeNull()
-    expect(duoStatus({ leerlingaantal: 3, van_duo: false }, telling(null))).toBeNull()
-    expect(duoStatus({ leerlingaantal: 298, van_duo: false }, undefined)).toBeNull()
-    expect(duoStatus(undefined, telling(298))).toBeNull()
+  it('geeft niets als het gelijk is, onbekend is of er geen telling is', () => {
+    expect(duoAfwijking({ leerlingaantal: 298 }, telling(298))).toBeNull()
+    expect(duoAfwijking({ leerlingaantal: 3 }, telling(null))).toBeNull()
+    expect(duoAfwijking({ leerlingaantal: 298 }, undefined)).toBeNull()
+    expect(duoAfwijking(undefined, telling(298))).toBeNull()
   })
 })
 
